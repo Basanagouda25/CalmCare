@@ -1,0 +1,16 @@
+import React from 'react';
+import { useLanguage } from '../../context/LanguageContext';
+
+const MoodBooster: React.FC<{ onBack: () => void }> = ({ onBack }) => {
+    const { t } = useLanguage();
+    return (
+        <div className="glass-card p-6 rounded-2xl">
+            <button onClick={onBack} className="mb-4 text-primary font-semibold">{t('tool_back_to_tools')}</button>
+            <h2 className="text-2xl font-bold mb-2">{t('tools_booster_title')}</h2>
+            <p className="text-muted-foreground">{t('tools_booster_desc')}</p>
+            <div className="mt-4 text-sm text-muted-foreground">{t('tools_booster_placeholder') || 'Mood boosting activities placeholder.'}</div>
+        </div>
+    );
+};
+
+export default MoodBooster;
